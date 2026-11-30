@@ -701,6 +701,10 @@ app.delete("/api/games/:id", async (req, res) => {
 app.post("/api/ai/chat", async (req, res) => {
   const message = String(req.body?.message ?? "").trim();
   const userName = String(req.body?.userName ?? "Teman").trim() || "Teman";
+  const topic = String(req.body?.topic ?? "").trim();
+  const mode = String(req.body?.mode ?? "").trim();
+  const pendingQuestion = req.body?.pendingQuestion ?? null;
+  const history = Array.isArray(req.body?.history) ? req.body.history : [];
 
   if (!message) {
     return res.status(400).json({ ok: false, message: "Pertanyaan tidak boleh kosong." });
@@ -718,6 +722,10 @@ app.post("/api/ai/chat", async (req, res) => {
   const aiResult = await askGeminiOrFallback({
     message,
     userName,
+    topic,
+    mode,
+    pendingQuestion,
+    history,
     materiList,
     soalList,
   });
