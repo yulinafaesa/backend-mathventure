@@ -196,6 +196,43 @@ async function initDb() {
         await pool.query("UPDATE users SET kelas = '3 SD' WHERE kelas IN ('2 SD', '4 SD')");
       }
 
+      // 6. Seed data awal games jika tabel games masih kosong
+      const [[gamesRow]] = await pool.query("SELECT COUNT(*) AS count FROM games");
+      if (Number(gamesRow.count) === 0) {
+        const initialGames = [
+          {
+            id: 1,
+            nama: "Spin Game",
+            deskripsi: "Putar roda keberuntungan matematika dan jawab soal yang terpilih dengan tepat!",
+            kategori: "Campuran",
+            gambar: null,
+            status: "aktif",
+          },
+          {
+            id: 2,
+            nama: "Flash Card",
+            deskripsi: "Kartu kilat interaktif untuk melatih kecepatan berhitung dan daya ingat matematika.",
+            kategori: "Campuran",
+            gambar: null,
+            status: "aktif",
+          },
+          {
+            id: 3,
+            nama: "Menjodohkan",
+            deskripsi: "Hubungkan kartu soal matematika di sebelah kiri dengan pasangan jawaban yang tepat di sebelah kanan.",
+            kategori: "Logika",
+            gambar: null,
+            status: "aktif",
+          },
+        ];
+        for (const g of initialGames) {
+          await pool.execute(
+            "INSERT INTO games (id, nama, deskripsi, kategori, gambar, status) VALUES (?, ?, ?, ?, ?, ?)",
+            [g.id, g.nama, g.deskripsi, g.kategori, g.gambar, g.status]
+          );
+        }
+      }
+
       isInitialized = true;
     } finally {
       initPromise = null;

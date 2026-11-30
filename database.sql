@@ -79,3 +79,9 @@ INSERT IGNORE INTO `users` (`id`, `nama`, `kelas`, `sekolah`) VALUES
 (3, 'Naura Azzahra', '3 SD', 'SDN Sumbersari 1'),
 (4, 'Daffa Pratama', '3 SD', 'SD Islam Malang'),
 (5, 'Kirana Larasati', '3 SD', 'SDN Lowokwaru 3');
+
+-- Seed Data Awal Games (Spin Game, Flash Card, Menjodohkan)
+INSERT IGNORE INTO `games` (`id`, `nama`, `deskripsi`, `kategori`, `gambar`, `status`) VALUES
+(1, 'Spin Game', 'Putar roda keberuntungan matematika dan jawab soal yang terpilih dengan tepat!', 'Campuran', NULL, 'aktif'),
+(2, 'Flash Card', 'Kartu kilat interaktif untuk melatih kecepatan berhitung dan daya ingat matematika.', 'Campuran', NULL, 'aktif'),
+(3, 'Menjodohkan', 'Hubungkan kartu soal matematika di sebelah kiri dengan pasangan jawaban yang tepat di sebelah kanan.', 'Logika', NULL, 'aktif');
