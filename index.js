@@ -12,6 +12,16 @@ const JWT_SECRET = process.env.JWT_SECRET || process.env.AUTH_SECRET || "mathven
 app.use(cors());
 app.use(express.json());
 
+// Normalisasi otomatis bila client memanggil /api/api/... (misal env NEXT_PUBLIC_API_URL berakhiran /api)
+app.use((req, _res, next) => {
+  if (req.url.startsWith("/api/api/")) {
+    req.url = req.url.replace(/^\/api\/api\//, "/api/");
+  } else if (req.url === "/api/api") {
+    req.url = "/api";
+  }
+  next();
+});
+
 // Endpoint utama sesuai Modul Tahap 6 - Langkah 4
 app.get("/", (_req, res) => {
   res.json({
