@@ -2,6 +2,7 @@ const express = require("express");
 const cors = require("cors");
 const jwt = require("jsonwebtoken");
 const { pool, dbConfig, initDb, verifyPassword } = require("./db");
+const { askGeminiOrFallback } = require("./ai");
 
 const app = express();
 const PORT = Number(process.env.PORT) || 4000;
@@ -21,7 +22,7 @@ app.get("/", (_req, res) => {
 
 // Pastikan MySQL sudah diinisialisasi sebelum memproses request API
 app.use("/api", async (req, res, next) => {
-  if (req.path === "/health") return next();
+  if (req.path === "/health" || req.path.startsWith("/ai")) return next();
   try {
     await initDb();
     next();
@@ -501,6 +502,39 @@ app.delete("/api/users/:id", async (req, res) => {
 
   await pool.execute("DELETE FROM users WHERE id = ?", [id]);
   res.json({ ok: true, id });
+});
+
+// ==========================================
+// 6. TANYA AI (HYBRID GEMINI AI + SMART MATH TUTOR)
+// ==========================================
+app.post("/api/ai/chat", async (req, res) => {
+  const message = String(req.body?.message ?? "").trim();
+  const userName = String(req.body?.userName ?? "Teman").trim() || "Teman";
+
+  if (!message) {
+    return res.status(400).json({ ok: false, message: "Pertanyaan tidak boleh kosong." });
+  }
+
+  let materiList = [];
+  let soalList = [];
+  try {
+    await initDb();
+    [materiList, soalList] = await Promise.all([getAllMateri(), getAllSoal()]);
+  } catch {
+    // Jika MySQL sedang offline, tetap lanjutkan dengan Smart Math AI
+  }
+
+  const aiResult = await askGeminiOrFallback({
+    message,
+    userName,
+    materiList,
+    soalList,
+  });
+
+  return res.json({
+    ok: true,
+    ...aiResult,
+  });
 });
 
 // Fallback 404 & Error Handler JSON

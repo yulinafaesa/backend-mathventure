@@ -65,6 +65,6 @@ INSERT IGNORE INTO `soal` (`id`, `materi_id`, `pertanyaan`, `jawaban`) VALUES
 INSERT IGNORE INTO `users` (`id`, `nama`, `kelas`, `sekolah`) VALUES
 (1, 'Eca', '3 SD', 'SD Brawijaya'),
 (2, 'Rafi Akbar', '3 SD', 'SD Brawijaya'),
-(3, 'Naura Azzahra', '2 SD', 'SDN Sumbersari 1'),
-(4, 'Daffa Pratama', '4 SD', 'SD Islam Malang'),
+(3, 'Naura Azzahra', '3 SD', 'SDN Sumbersari 1'),
+(4, 'Daffa Pratama', '3 SD', 'SD Islam Malang'),
 (5, 'Kirana Larasati', '3 SD', 'SDN Lowokwaru 3');

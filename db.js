@@ -158,14 +158,14 @@ async function initDb() {
         }
       }
 
-      // 5. Seed data awal users jika tabel users masih kosong
+      // 5. Seed data awal users jika tabel users masih kosong (Khusus Kelas 3 SD)
       const [[userRow]] = await pool.query("SELECT COUNT(*) AS count FROM users");
       if (Number(userRow.count) === 0) {
         const initialUsers = [
           { id: 1, nama: "Eca", kelas: "3 SD", sekolah: "SD Brawijaya" },
           { id: 2, nama: "Rafi Akbar", kelas: "3 SD", sekolah: "SD Brawijaya" },
-          { id: 3, nama: "Naura Azzahra", kelas: "2 SD", sekolah: "SDN Sumbersari 1" },
-          { id: 4, nama: "Daffa Pratama", kelas: "4 SD", sekolah: "SD Islam Malang" },
+          { id: 3, nama: "Naura Azzahra", kelas: "3 SD", sekolah: "SDN Sumbersari 1" },
+          { id: 4, nama: "Daffa Pratama", kelas: "3 SD", sekolah: "SD Islam Malang" },
           { id: 5, nama: "Kirana Larasati", kelas: "3 SD", sekolah: "SDN Lowokwaru 3" },
         ];
         for (const u of initialUsers) {
@@ -176,6 +176,9 @@ async function initDb() {
             u.sekolah,
           ]);
         }
+      } else {
+        // Seragamkan data seed lama ke kelas 3 SD agar sinkron antara Dashboard & Kelola User Admin
+        await pool.query("UPDATE users SET kelas = '3 SD' WHERE kelas IN ('2 SD', '4 SD')");
       }
 
       isInitialized = true;
