@@ -1,0 +1,1 @@
+Folder controller disediakan untuk pemisahan handler per domain pada iterasi berikutnya. Handler endpoint saat ini dipertahankan dalam router API sebagai lapisan kompatibilitas agar kontrak frontend tidak berubah.\n

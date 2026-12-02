@@ -1,0 +1,3 @@
+function notFoundHandler(_req,res){return res.status(404).json({ok:false,message:"Endpoint API tidak ditemukan."});}
+function errorHandler(err,_req,res,_next){if(err instanceof SyntaxError && "body" in err)return res.status(400).json({ok:false,message:"Format JSON tidak valid."});console.error("Unhandled backend error:",err);return res.status(500).json({ok:false,message:"Terjadi kesalahan pada server backend."});}
+module.exports={notFoundHandler,errorHandler};
